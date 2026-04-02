@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Statistics Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            width: 300px;
+            padding: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+        p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>📊 Mean, Variance, Standard Deviation</h2>
+
+    <input type="text" id="numbers" placeholder="Enter numbers (e.g. 10 20 30)">
+    <br>
+    <button onclick="calculate()">Calculate</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculate() {
+            let input = document.getElementById("numbers").value;
+            let data = input.split(" ").map(Number);
+
+            let mean = data.reduce((a, b) => a + b, 0) / data.length;
+
+            let variance = data.reduce((sum, x) => sum + Math.pow(x - mean, 2), 0) / data.length;
+
+            let stdDev = Math.sqrt(variance);
+
+            document.getElementById("result").innerHTML =
+                "Mean: " + mean.toFixed(2) + "<br>" +
+                "Variance: " + variance.toFixed(2) + "<br>" +
+                "Standard Deviation: " + stdDev.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
